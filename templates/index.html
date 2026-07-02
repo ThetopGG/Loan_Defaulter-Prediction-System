@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loan Defaulter Prediction</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #141e30, #243b55);
+        }
+
+        .container{
+            width:500px;
+            background:white;
+            padding:30px;
+            margin:auto;
+            margin-top:30px;
+            border-radius:15px;
+            box-shadow:0px 0px 20px rgba(0,0,0,0.4);
+        }
+
+        h1{
+            text-align:center;
+            color:#243b55;
+            margin-bottom:25px;
+        }
+
+        label{
+            font-weight:bold;
+            color:#243b55;
+        }
+
+        input, select{
+            width:100%;
+            padding:12px;
+            margin-top:8px;
+            border-radius:5px;
+            border:1px solid #ccc;
+            box-sizing:border-box;
+            font-size:15px;
+        }
+
+        .desc{
+            font-size:13px;
+            color:gray;
+            margin-top:5px;
+            margin-bottom:12px;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            margin-top:20px;
+            background:#243b55;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#141e30;
+        }
+
+        .result{
+            margin-top:25px;
+            padding:15px;
+            border-radius:10px;
+            text-align:center;
+            background:#f4f4f4;
+        }
+
+        .risk{
+            color:red;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .safe{
+            color:green;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .probability{
+            margin-top:10px;
+            font-size:20px;
+            color:#243b55;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Loan Defaulter Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Income</label>
+
+        <input type="number" name="income" placeholder="Enter yearly income" required>
+
+        <div class="desc">
+            Annual income of customer in rupees. Example: 500000 = 5 lakh yearly income.
+        </div>
+
+        <label>Age</label>
+
+        <input type="number" name="age" placeholder="Enter age" required>
+
+        <div class="desc">
+            Current age of customer in years.
+        </div>
+
+        <label>Experience</label>
+
+        <input type="number" name="experience" placeholder="Enter total work experience" required>
+
+        <div class="desc">
+            Total working experience in years.
+        </div>
+
+        <label>Current Job Years</label>
+
+        <input type="number" name="job_years" placeholder="Years in current company" required>
+
+        <div class="desc">
+            Number of years customer has worked in current company/job.
+        </div>
+
+        <label>Current House Years</label>
+
+        <input type="number" name="house_years" placeholder="Years in current house" required>
+
+        <div class="desc">
+            Number of years customer has lived in current house/location.
+        </div>
+
+        <label>Marital Status</label>
+
+        <select name="married">
+
+            <option value="0">Single</option>
+
+            <option value="1">Married</option>
+
+        </select>
+
+        <div class="desc">
+            Whether customer is married or single.
+        </div>
+
+        <label>House Ownership</label>
+
+        <select name="house">
+
+            <option value="0">Owned House</option>
+
+            <option value="1">Rented House</option>
+
+        </select>
+
+        <div class="desc">
+            Owned House means customer owns property. Rented means customer lives on rent.
+        </div>
+
+        <label>Car Ownership</label>
+
+        <select name="car">
+
+            <option value="0">No Car</option>
+
+            <option value="1">Own Car</option>
+
+        </select>
+
+        <div class="desc">
+            Whether customer owns a car or not.
+        </div>
+
+        <button type="submit">Predict Risk</button>
+
+    </form>
+
+    {% if prediction_text %}
+
+    <div class="result">
+
+        {% if "HIGH" in prediction_text %}
+
+            <div class="risk">
+                {{ prediction_text }}
+            </div>
+
+        {% else %}
+
+            <div class="safe">
+                {{ prediction_text }}
+            </div>
+
+        {% endif %}
+
+        <div class="probability">
+            Risk Probability: {{ probability }}%
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
