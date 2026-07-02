@@ -1,71 +1,41 @@
-# 💰 Loan Defaulter Prediction System
+Loan Defaulter Prediction System
 
 An AI-based Loan Defaulter Prediction System developed using Machine Learning and Flask. The application predicts whether a loan applicant is at Low, Medium, or High risk of default based on financial and personal details.
 
----
+ Features
 
-## 🚀 Features
+Predicts loan default risk using Machine Learning
+User-friendly web interface
+Real-time prediction
+Credit score support (optional)
+Handles multiple applicant attributes
+Overfitting and underfitting analysis during model training
 
-- Predicts loan default risk using Machine Learning
-- User-friendly web interface
-- Real-time prediction
-- Credit score support (optional)
-- Handles multiple applicant attributes
-- Overfitting and underfitting analysis during model training
+Tech Stack:
 
----
-
-## 🛠 Tech Stack
-
-### Frontend
+Frontend
 - HTML5
 - CSS3
 
-### Backend
+Backend
 - Python
 - Flask
 
-### Machine Learning
+Machine Learning
 - Scikit-learn
 - Random Forest Classifier
 - StandardScaler
 
-### Libraries
+Libraries
 - NumPy
 - Pandas
 - Pickle
 
----
-
-## 📂 Project Structure
-
-```text
-loan_defaulter_project/
-│
-├── app.py
-├── model.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-│
-├── data/
-│   └── loan_data.csv
-│
-├── model/
-│   ├── model.pkl
-│   └── scaler.pkl
-│
-├── templates/
-│   └── index.html
-```
-
----
-
-## ⚙️ Installation
+Installation
 
 Clone the repository
 
-```bash
+```
 git clone <repository-url>
 ```
 
@@ -99,9 +69,7 @@ Open in browser
 http://127.0.0.1:5000
 ```
 
----
-
-## 📊 Machine Learning Workflow
+Machine Learning Workflow
 
 1. Data Collection
 2. Data Preprocessing
@@ -110,18 +78,14 @@ http://127.0.0.1:5000
 5. Model Evaluation
 6. Prediction using Flask
 
----
+Model Evaluation
 
-## 📈 Model Evaluation
+ Training Accuracy
+ Testing Accuracy
+ Confusion Matrix
+ Overfitting Detection
+ Underfitting Detection
 
-- Training Accuracy
-- Testing Accuracy
-- Confusion Matrix
-- Overfitting Detection
-- Underfitting Detection
-
----
-
-## 📄 License
+License
 
 This project is created for educational purposes.
